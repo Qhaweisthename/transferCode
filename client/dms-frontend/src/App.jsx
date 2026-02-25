@@ -4,6 +4,7 @@ import Dashboard from "./pages/Dashboard";
 import Upload from "./pages/Upload";
 import Documents from "./pages/Documents";
 import Approvals from "./pages/Approvals";
+import "./App.css"; // Import CSS here
 
 function App() {
   return (

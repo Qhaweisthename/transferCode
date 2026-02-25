@@ -4,42 +4,45 @@ export default function Layout({ children }) {
   const role = "admin"; // Replace with context later
 
   return (
-    <div className="flex h-screen bg-gray-100">
-      
+    <div className="app-container">
       {/* Sidebar */}
-      <div className="w-64 bg-gray-900 text-white p-5 space-y-4">
-        <h1 className="text-xl font-bold mb-6">DMS System</h1>
+      <div className="sidebar">
+        <div className="sidebar-header">
+          <h1>DMS System</h1>
+        </div>
 
-        <Link to="/dashboard" className="block hover:text-blue-400">Dashboard</Link>
-        <Link to="/upload" className="block hover:text-blue-400">Upload</Link>
-        <Link to="/documents" className="block hover:text-blue-400">Documents</Link>
+        <nav className="sidebar-nav">
+          <Link to="/dashboard">Dashboard</Link>
+          <Link to="/upload">Upload</Link>
+          <Link to="/documents">Documents</Link>
 
-        {(role === "admin" || role === "approver") && (
-          <Link to="/approvals" className="block hover:text-blue-400">Approvals</Link>
-        )}
+          {(role === "admin" || role === "approver") && (
+            <Link to="/approvals">Approvals</Link>
+          )}
 
-        <Link to="/reports" className="block hover:text-blue-400">Reports</Link>
-        <Link to="/insights" className="block hover:text-blue-400">AI Insights</Link>
+          <Link to="/reports">Reports</Link>
+          <Link to="/insights">AI Insights</Link>
 
-        {role === "admin" && (
-          <Link to="/users" className="block hover:text-blue-400">Users</Link>
-        )}
+          {role === "admin" && (
+            <Link to="/users">Users</Link>
+          )}
+        </nav>
       </div>
 
-      {/* Main */}
-      <div className="flex-1 flex flex-col">
-        
-        {/* Navbar */}
-        <div className="bg-white shadow p-4 flex justify-between">
-          <span>Welcome, Admin</span>
-          <button className="text-red-500">Logout</button>
-        </div>
+      {/* Main Content */}
+      <div className="main-content">
+        {/* Top Header */}
+        <header className="top-header">
+          <div className="header-left">
+            <span>Welcome, <strong>Admin</strong></span>
+          </div>
+          <button className="logout-btn">Logout</button>
+        </header>
 
-        {/* Content */}
-        <div className="p-6 overflow-auto">
+        {/* Page Content */}
+        <main className="page-content">
           {children}
-        </div>
-
+        </main>
       </div>
     </div>
   );
